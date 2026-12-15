@@ -34,8 +34,8 @@ This repository follows the supplied Task 4 PDF: inspect existing rules, create 
 
 ### 1. Clone or download this repository
 ```powershell
-git clone https://github.com/YOUR-USERNAME/task4-windows-firewall.git
-cd task4-windows-firewall
+git clone https://github.com/SHUBHAM-A-10/windows-firewall.git
+cd-windows-firewall
 ```
 Or download the ZIP from GitHub and extract it.
 
