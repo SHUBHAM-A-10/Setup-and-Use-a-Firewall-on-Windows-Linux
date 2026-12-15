@@ -5,9 +5,9 @@ Thumbs.db
 .DS_Store
 
 Why do we need it?
-File pattern	Purpose
-*.tmp      	Ignores temporary files
-*.log       Ignores log files
-Thumbs.db	  Ignores Windows thumbnail cache
-.DS_Store	  Ignores macOS system files
-*.ps1.tmp	  Ignores temporary PowerShell files
+File pattern	        Purpose
+*.tmp             	 Ignores temporary files
+*.log                Ignores log files
+Thumbs.db	           Ignores Windows thumbnail cache
+.DS_Store	           Ignores macOS system files
+*.ps1.tmp	           Ignores temporary PowerShell files
