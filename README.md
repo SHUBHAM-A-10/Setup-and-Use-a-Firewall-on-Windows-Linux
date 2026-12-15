@@ -1,6 +1,6 @@
-# Task 4 – Setup and Use a Firewall on Windows
+# Setup and Use a Firewall on Windows
 
-**Cyber Security Internship | Windows 11 implementation**
+**Cyber Security | Windows 11 implementation**
 
 ## Objective
 Configure and test basic Windows Firewall rules to allow or block network traffic.
