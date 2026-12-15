@@ -52,7 +52,7 @@ Record the profile status and any existing port 23 rules in `report/RESULTS-TEMP
 ```powershell
 .\scripts\02-block-inbound-port23.ps1
 ```
-The script creates an enabled inbound TCP block rule named `Task4-Test-Block-Inbound-TCP-23`.
+The script creates an enabled inbound TCP block rule named `Test-Block-Inbound-TCP-23`.
 
 ### 5. Test and record
 ```powershell
@@ -70,7 +70,7 @@ Replace the example with the actual authorized target. The test uses a short tim
 ```
 Verify that the project rule is gone:
 ```powershell
-Get-NetFirewallRule -DisplayName "Task4-Test-Block-Inbound-TCP-23" -ErrorAction SilentlyContinue
+Get-NetFirewallRule -DisplayName "Test-Block-Inbound-TCP-23" -ErrorAction SilentlyContinue
 ```
 No output means the named rule was not found. Do not delete unrelated firewall rules.
 
@@ -83,31 +83,12 @@ Follow `evidence/README.md`. Enter only observed outputs in `report/RESULTS-TEMP
 3. Choose **Port** → **TCP** → Specific local ports: `23`.
 4. Choose **Block the connection**.
 5. Apply to the profiles appropriate for your test environment.
-6. Name it `Task4-Test-Block-Inbound-TCP-23`.
+6. Name it `Test-Block-Inbound-TCP-23`.
 7. After testing, locate that exact rule, right-click it, and choose **Delete**.
 
 ## How a firewall filters traffic
 A firewall evaluates network traffic against rules such as direction (inbound/outbound), protocol (TCP/UDP), port, profile, and action (allow/block). Windows Defender Firewall is stateful: it tracks permitted connection state so response traffic for an allowed connection can be handled without a separate broad inbound allow rule.
 
-## Interview questions – short answers
-1. **What is a firewall?** A security control that allows or blocks network traffic according to configured rules.
-2. **Stateful vs stateless?** A stateful firewall tracks connection state; a stateless filter evaluates packets individually against rules.
-3. **Inbound vs outbound rules?** Inbound rules govern traffic arriving at the computer; outbound rules govern traffic leaving it.
-4. **How does UFW simplify management?** UFW provides a simpler command-line interface for managing Linux Netfilter firewall rules.
-5. **Why block port 23?** Port 23 is commonly associated with Telnet, which does not encrypt credentials or session data.
-6. **Common firewall mistakes?** Overly broad allow rules, leaving unused ports open, wrong profiles/directions, duplicate/conflicting rules, and failing to verify changes.
-7. **How does a firewall improve security?** It reduces unwanted network exposure and restricts traffic to approved services.
-8. **What is NAT?** Network Address Translation rewrites IP address information as traffic passes through a router/firewall; it is distinct from a firewall's filtering function.
 
-## Cleanup
-Run `.\scripts\04-remove-test-rule.ps1` after testing. Confirm the rule no longer exists. If you created a rule manually in the GUI, delete only the rule with the exact project name.
 
-## Submission checklist
-- [ ] Repository is public (or shared as required by the internship)
-- [ ] README reviewed
-- [ ] Results template filled with real observations
-- [ ] Screenshots added under `evidence/`
-- [ ] Temporary test rule removed
-- [ ] GitHub repository URL submitted through the internship submission link
 
-**Important:** This repository contains procedures and a blank report template, not fabricated scan/test results. Add your own screenshots and observed results before submission.
